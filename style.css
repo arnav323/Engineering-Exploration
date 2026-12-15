@@ -1162,3 +1162,53 @@ h3 {
     color: inherit;
     text-shadow: inherit;
 }
+
+/* =========================================
+   NEON VIDEO PLAY / PAUSE BUTTON
+========================================= */
+
+.media-frame {
+    position: relative;
+}
+
+.video-toggle {
+    position: absolute;
+    z-index: 10;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 76px;
+    height: 76px;
+    border: 2px solid #00f5ff;
+    border-radius: 50%;
+    color: #eaff00;
+    background: rgba(7, 7, 17, .85);
+    font-size: 28px;
+    cursor: pointer;
+    box-shadow:
+        0 0 15px #00f5ff,
+        0 0 35px rgba(168, 85, 255, .5);
+    transition: .25s ease;
+}
+
+.video-toggle:hover {
+    transform: translate(-50%, -50%) scale(1.12);
+    border-color: #ff35d3;
+    box-shadow:
+        0 0 20px #ff35d3,
+        0 0 40px #00f5ff;
+}
+
+.video-toggle.playing {
+    opacity: 0;
+}
+
+.media-frame:hover .video-toggle.playing {
+    opacity: 1;
+}
+
+.video-toggle:focus-visible {
+    opacity: 1;
+    outline: 2px solid #eaff00;
+    outline-offset: 5px;
+}

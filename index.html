@@ -1,8 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070711">
 
     <title>Engineering Exploration - E Portfolio</title>
 
@@ -13,44 +15,28 @@
 
     <!-- NAVIGATION BAR -->
     <nav class="top-nav">
-
         <div class="brand">
             ENGINEERING EXPLORATION
         </div>
 
         <div class="nav-controls">
-
-            <button id="prevBtn">←</button>
-
+            <button id="prevBtn" type="button" aria-label="Previous slide">←</button>
             <span id="pageCount">01 / 06</span>
-
-            <button id="nextBtn">→</button>
-
+            <button id="nextBtn" type="button" aria-label="Next slide">→</button>
         </div>
-
     </nav>
-
 
     <main>
 
-
-        <!-- =========================
-             PAGE 1 - COVER
-        ========================== -->
-
+        <!-- PAGE 1 - COVER -->
         <section class="slide cover active">
 
             <div class="cover-top">
-
                 <span>FIRST-YEAR ENGINEERING SUBMISSION</span>
-
                 <i></i>
-
             </div>
 
-
             <div class="cover-content">
-
                 <h1>
                     Engineering Exploration<br>
                     – E-Portfolio
@@ -58,65 +44,37 @@
 
                 <div class="short-line orange"></div>
 
-
                 <div class="student-details">
-
-                    <p>
-                        <strong>Name: Arnav Chatterjee</strong>
-                    </p>
-
-                    <p>
-                        Roll Number: 2K26CSU01NN008
-                    </p>
-
-                    <p>
-                        Class: 1A G1
-                    </p>
-
+                    <p><strong>Name: Arnav Chatterjee</strong></p>
+                    <p>Roll Number: 2K26CSU01NN008</p>
+                    <p>Class: 1A G1</p>
                 </div>
-
             </div>
 
-
             <div class="color-stripes">
-
                 <span class="purple"></span>
                 <span class="green"></span>
                 <span class="orange"></span>
                 <span class="yellow"></span>
-
             </div>
 
         </section>
 
 
-
-        <!-- =========================
-             PAGE 2 - ACTIVITY 01
-        ========================== -->
-
+        <!-- PAGE 2 - ACTIVITY 01 -->
         <section class="slide cream">
 
             <header>
-
                 <p class="eyebrow orange-text">
                     ACTIVITY 01 — HARDWARE PROTOTYPING
                 </p>
 
-                <h2>
-                    LED Interfacing with Breadboard
-                </h2>
-
+                <h2>LED Interfacing with Breadboard</h2>
             </header>
-
 
             <div class="content-grid">
 
-
-                <!-- TEXT -->
-
                 <div class="copy">
-
                     <p>
                         External LEDs were interfaced onto a
                         solderless breadboard using an Arduino
@@ -133,65 +91,45 @@
                         of breadboard continuity, polarity
                         alignment, and hardware-software execution.
                     </p>
-
                 </div>
-
-
-                <!-- VIDEO -->
 
                 <div class="media-frame">
 
                     <video
                         src="LED.mp4"
-                        controls
                         playsinline
+                        muted
+                        autoplay
+                        loop
+                        preload="metadata"
+                        disablepictureinpicture
+                        controlslist="nodownload noplaybackrate noremoteplayback"
+                        aria-label="LED breadboard activity video"
                     >
                         Your browser does not support video playback.
                     </video>
 
-                    <!--
-                    ADD VIDEO HERE:
-
-                    <video controls playsinline>
-                        <source src="videos/activity1.mp4"
-                                type="video/mp4">
-                    </video>
-                    -->
-
                     <div class="media-placeholder">
-
                         <span>VIDEO PLACEHOLDER</span>
-
-                        <small>
-                            Add your video source in the video tag
-                        </small>
-
+                        <small>Add your video source in the video tag</small>
                     </div>
 
                 </div>
 
             </div>
 
-
             <div class="bottom-stripes">
-
                 <span class="purple"></span>
                 <span class="green"></span>
-
             </div>
 
         </section>
 
 
-
-        <!-- =========================
-             PAGE 3 - ACTIVITY 02 & 03
-        ========================== -->
-
+        <!-- PAGE 3 - ACTIVITY 02 & 03 -->
         <section class="slide lavender">
 
             <header>
-
                 <p class="eyebrow green-text">
                     ACTIVITIES 02 & 03 — DIGITAL LOGIC & WIRELESS CONTROL
                 </p>
@@ -200,17 +138,11 @@
                     Binary Logic, Bluetooth LED Control
                     and App Development
                 </h2>
-
             </header>
-
 
             <div class="content-grid">
 
-
-                <!-- TEXT -->
-
                 <div class="copy">
-
                     <p>
                         The onboard Arduino UNO LED (pin 13)
                         was programmed to execute blinking
@@ -226,117 +158,78 @@
                         mobile application to transmit serial
                         commands for remote LED switching.
                     </p>
-
                 </div>
-
-
-                <!-- VIDEO -->
 
                 <div class="media-frame">
 
                     <video
                         src="APP.mp4"
-                        controls
                         playsinline
+                        muted
+                        autoplay
+                        loop
+                        preload="metadata"
+                        disablepictureinpicture
+                        controlslist="nodownload noplaybackrate noremoteplayback"
+                        aria-label="Bluetooth LED control activity video"
                     >
                         Your browser does not support video playback.
                     </video>
 
-                    <!--
-                    ADD VIDEO HERE:
-
-                    <video controls playsinline>
-                        <source src="videos/activity2.mp4"
-                                type="video/mp4">
-                    </video>
-                    -->
-
                     <div class="media-placeholder">
-
                         <span>VIDEO PLACEHOLDER</span>
-
-                        <small>
-                            Add your video source in the video tag
-                        </small>
-
+                        <small>Add your video source in the video tag</small>
                     </div>
 
                 </div>
 
             </div>
 
-
             <div class="bottom-stripes">
-
                 <span class="orange"></span>
                 <span class="yellow"></span>
-
             </div>
 
         </section>
 
 
-
-        <!-- =========================
-             PAGE 4 - ACTIVITY 04 & 05
-        ========================== -->
-
+        <!-- PAGE 4 - ACTIVITY 04 & 05 -->
         <section class="slide mint">
 
             <header>
-
                 <p class="eyebrow orange-text">
                     ACTIVITIES 04 & 05 — SENSING & CLOUD TELEMETRY
                 </p>
 
-                <h2>
-                    Ultrasonic Sensing & Cloud Monitoring
-                </h2>
-
+                <h2>Ultrasonic Sensing & Cloud Monitoring</h2>
             </header>
 
-
             <div class="content-grid reverse">
-
-
-                <!-- VIDEO -->
 
                 <div class="media-frame">
 
                     <video
                         src="Cloud.mp4"
-                        controls
                         playsinline
+                        muted
+                        autoplay
+                        loop
+                        preload="metadata"
+                        disablepictureinpicture
+                        controlslist="nodownload noplaybackrate noremoteplayback"
+                        aria-label="Ultrasonic sensing and cloud monitoring video"
                     >
                         Your browser does not support video playback.
                     </video>
 
-                    <!--
-                    ADD VIDEO HERE:
-
-                    <video controls playsinline>
-                        <source src="videos/activity3.mp4"
-                                type="video/mp4">
-                    </video>
-                    -->
-
                     <div class="media-placeholder">
-
                         <span>VIDEO PLACEHOLDER</span>
-
-                        <small>
-                            Add your video source in the video tag
-                        </small>
-
+                        <small>Add your video source in the video tag</small>
                     </div>
 
                 </div>
 
-
-                <!-- TEXT -->
-
                 <div class="copy">
-
                     <p>
                         The HC-SR04 ultrasonic sensor measured
                         object proximity using acoustic echo
@@ -351,50 +244,30 @@
                         protocols, displaying real-time LED ON
                         or OFF status updates on a remote dashboard.
                     </p>
-
                 </div>
 
             </div>
 
-
             <div class="bottom-stripes">
-
                 <span class="yellow"></span>
                 <span class="green"></span>
-
             </div>
 
         </section>
 
 
-
-        <!-- =========================
-             PAGE 5 - SKILLS
-        ========================== -->
-
+        <!-- PAGE 5 - SKILLS -->
         <section class="slide cream">
 
             <header>
-
-                <p class="eyebrow orange-text">
-                    SKILL ACQUISITION
-                </p>
-
-                <h2>
-                    Learning Outcomes & Skills
-                </h2>
-
+                <p class="eyebrow orange-text">SKILL ACQUISITION</p>
+                <h2>Learning Outcomes & Skills</h2>
             </header>
-
 
             <div class="skills">
 
-
                 <article class="skill-card">
-
-                    <h3>
-                        Embedded Circuit & Logic Design
-                    </h3>
+                    <h3>Embedded Circuit & Logic Design</h3>
 
                     <p>
                         Mastered breadboard prototyping,
@@ -402,15 +275,10 @@
                         pin configuration, and real-time
                         ultrasonic sensor calibration.
                     </p>
-
                 </article>
 
-
                 <article class="skill-card">
-
-                    <h3>
-                        Wireless & Cloud Integration
-                    </h3>
+                    <h3>Wireless & Cloud Integration</h3>
 
                     <p>
                         Developed end-to-end system integration
@@ -418,73 +286,46 @@
                         Bluetooth serial data transmission,
                         and remote cloud telemetry.
                     </p>
-
                 </article>
-
 
             </div>
 
-
             <div class="bottom-stripes">
-
                 <span class="orange"></span>
                 <span class="purple"></span>
-
             </div>
 
         </section>
 
 
-
-        <!-- =========================
-             PAGE 6 - THANK YOU
-        ========================== -->
-
+        <!-- PAGE 6 - THANK YOU -->
         <section class="slide closing">
 
-
             <div class="closing-mark">
-
                 <span class="orange"></span>
                 <span class="green"></span>
                 <span class="purple"></span>
-
             </div>
 
+            <h1>Thank You</h1>
 
-            <h1>
-                Thank You
-            </h1>
-
-
-            <p>
-                Engineering Exploration — E-Portfolio
-            </p>
-
+            <p>Engineering Exploration — E-Portfolio</p>
 
             <div class="color-stripes">
-
                 <span class="purple"></span>
                 <span class="green"></span>
                 <span class="orange"></span>
                 <span class="yellow"></span>
-
             </div>
 
         </section>
 
-
     </main>
 
-
-
     <!-- PAGE NAVIGATION DOTS -->
-
-    <div class="page-dots"></div>
-
+    <div class="page-dots" aria-label="Slide navigation"></div>
 
     <!-- JAVASCRIPT -->
-
     <script src="script.js"></script>
 
 </body>

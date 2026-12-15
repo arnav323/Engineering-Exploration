@@ -1151,3 +1151,14 @@ h3 {
 .cursor-trail {
     z-index: 999998 !important;
 }
+
+/* MAKE ALL BODY TEXT YELLOW */
+.copy p {
+    color: #eaff00 !important;
+    text-shadow: 0 0 10px rgba(234, 255, 0, 0.25);
+}
+
+.copy p::first-letter {
+    color: inherit;
+    text-shadow: inherit;
+}

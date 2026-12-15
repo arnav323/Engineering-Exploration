@@ -396,7 +396,7 @@ p {
 }
 
 .media-frame::before {
-  content: "LIVE FEED // MEDIA";
+  content: "Media";
   position: absolute;
   z-index: 2;
   top: 12px;

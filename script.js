@@ -1,13 +1,13 @@
 
 // ======================================
 // CYBERFUNK E-PORTFOLIO
-// COMPLETE UPDATED JAVASCRIPT
+// COMPLETE JAVASCRIPT
 // ======================================
 
 document.addEventListener("DOMContentLoaded", () => {
 
     // ======================================
-    // SLIDE NAVIGATION
+    // ELEMENTS
     // ======================================
 
     const slides = document.querySelectorAll(".slide");
@@ -19,6 +19,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let current = 0;
 
+
+    // ======================================
+    // SLIDE NAVIGATION
+    // ======================================
+
     function showSlide(index) {
 
         if (!slides.length) return;
@@ -26,20 +31,56 @@ document.addEventListener("DOMContentLoaded", () => {
         current = (index + slides.length) % slides.length;
 
         slides.forEach((slide, i) => {
+
             slide.classList.toggle("active", i === current);
+
+            // Pause videos on inactive slides
+            const video = slide.querySelector("video");
+
+            if (video && i !== current) {
+                video.pause();
+            }
+
         });
 
+        // Update navigation dots
         if (dotsContainer) {
+
             dotsContainer.querySelectorAll("button").forEach((dot, i) => {
+
                 dot.classList.toggle("active", i === current);
+
             });
+
         }
 
+        // Update page counter
         if (pageCount) {
+
             pageCount.textContent =
                 `${String(current + 1).padStart(2, "0")} / ` +
                 `${String(slides.length).padStart(2, "0")}`;
+
         }
+
+        // Play active slide video silently
+        const activeVideo = slides[current].querySelector("video");
+
+        if (activeVideo) {
+
+            forceMute(activeVideo);
+
+            const playPromise = activeVideo.play();
+
+            if (playPromise !== undefined) {
+                playPromise.catch(() => {
+                    // Some browsers may block autoplay.
+                    // The video remains muted.
+                });
+            }
+
+        }
+
     }
 
 
@@ -78,15 +119,19 @@ document.addEventListener("DOMContentLoaded", () => {
     // ======================================
 
     if (prevBtn) {
+
         prevBtn.addEventListener("click", () => {
             showSlide(current - 1);
         });
+
     }
 
     if (nextBtn) {
+
         nextBtn.addEventListener("click", () => {
             showSlide(current + 1);
         });
+
     }
 
 
@@ -115,8 +160,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ======================================
-    // VIDEO PLACEHOLDER + MUTED DEFAULT
+    // PERMANENTLY MUTED VIDEO SETUP
     // ======================================
+
+    function forceMute(video) {
+
+        video.defaultMuted = true;
+        video.muted = true;
+        video.volume = 0;
+
+        video.setAttribute("muted", "");
+        video.removeAttribute("controls");
+
+        video.controls = false;
+        video.disablePictureInPicture = true;
+
+    }
 
     document.querySelectorAll(".media-frame").forEach((frame) => {
 
@@ -124,14 +183,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (!video) return;
 
-        // Start every video muted
-        video.defaultMuted = true;
-        video.muted = true;
-        video.volume = 0;
+        // Set muted immediately
+        forceMute(video);
 
-        video.setAttribute("muted", "");
+        // Keep video muted if anything attempts to change volume
+        video.addEventListener("volumechange", () => {
 
-        // Detect video source
+            if (!video.muted || video.volume !== 0) {
+                forceMute(video);
+            }
+
+        });
+
+        // Prevent native controls from being enabled
+        video.addEventListener("play", () => {
+            forceMute(video);
+        });
+
+        // Detect whether a video source exists
         const videoSource = video.getAttribute("src");
 
         if (videoSource && videoSource.trim() !== "") {
@@ -140,23 +209,33 @@ document.addEventListener("DOMContentLoaded", () => {
 
         }
 
+        // Handle missing or broken video files
+        video.addEventListener("error", () => {
+
+            frame.classList.remove("has-video");
+            frame.classList.add("video-error");
+
+        });
+
     });
 
 
     // ======================================
-    // FUTURISTIC HUD CURSOR ENGINE
+    // FUTURISTIC HUD CURSOR
     // ======================================
 
     const finePointer = window.matchMedia("(pointer: fine)").matches;
 
     if (finePointer) {
 
-        // Remove any old cursor elements
+        // Remove old cursor elements
         document.querySelectorAll(
             ".cursor-aura, .cursor-hud"
-        ).forEach(element => element.remove());
+        ).forEach((element) => {
+            element.remove();
+        });
 
-        // Create new HUD cursor
+        // Create HUD cursor
         const cursor = document.createElement("div");
 
         cursor.className = "cursor-hud";
@@ -164,7 +243,7 @@ document.addEventListener("DOMContentLoaded", () => {
         document.body.appendChild(cursor);
 
 
-        // Neon particle colours
+        // Neon particle palette
         const colors = [
             "#00f5ff",
             "#ff35d3",
@@ -176,7 +255,7 @@ document.addEventListener("DOMContentLoaded", () => {
         let lastTrail = 0;
 
 
-        // Cursor movement
+        // Cursor movement and particle trail
         document.addEventListener("pointermove", (event) => {
 
             cursor.style.left = `${event.clientX}px`;
@@ -184,22 +263,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
             cursor.classList.add("visible");
 
-
-            // Limit particle creation
             const now = performance.now();
 
+            // Limit particle creation
             if (now - lastTrail < 25) return;
 
             lastTrail = now;
 
-
-            // Create neon particle
             const particle = document.createElement("div");
 
             particle.className = "cursor-trail";
 
-            const color =
-                colors[particleCount % colors.length];
+            const color = colors[particleCount % colors.length];
 
             const size = 3 + Math.random() * 6;
 
@@ -219,7 +294,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             document.body.appendChild(particle);
 
-
             // Remove particle after animation
             particle.addEventListener(
                 "animationend",
@@ -232,17 +306,20 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
 
-        // Cursor click animation
+        // Click animation
         document.addEventListener("pointerdown", () => {
+
             cursor.classList.add("clicking");
+
         });
 
         document.addEventListener("pointerup", () => {
+
             cursor.classList.remove("clicking");
+
         });
 
-
-        // Hide cursor when leaving the page
+        // Hide cursor when pointer leaves the page
         document.addEventListener("pointerleave", (event) => {
 
             if (!event.relatedTarget) {
@@ -252,7 +329,9 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         document.addEventListener("pointerenter", () => {
+
             cursor.classList.add("visible");
+
         });
 
     }
@@ -261,6 +340,17 @@ document.addEventListener("DOMContentLoaded", () => {
     // ======================================
     // INITIALIZE PORTFOLIO
     // ======================================
+
+    if (
+        !slides.length ||
+        !dotsContainer ||
+        !pageCount ||
+        !prevBtn ||
+        !nextBtn
+    ) {
+        console.error("Portfolio navigation elements missing!");
+        return;
+    }
 
     showSlide(0);
 

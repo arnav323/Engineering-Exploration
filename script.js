@@ -1,5 +1,6 @@
 
 document.addEventListener("DOMContentLoaded", () => {
+
     // ======================================
     // SLIDE NAVIGATION
     // ======================================
@@ -12,6 +13,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let current = 0;
 
+    function pauseInactiveVideos() {
+        slides.forEach((slide, index) => {
+            if (index !== current) {
+                slide.querySelectorAll("video").forEach(video => {
+                    video.pause();
+                });
+            }
+        });
+    }
+
     function showSlide(index) {
         if (!slides.length) return;
 
@@ -21,10 +32,15 @@ document.addEventListener("DOMContentLoaded", () => {
             slide.classList.toggle("active", i === current);
         });
 
+        pauseInactiveVideos();
+
         if (dotsContainer) {
             dotsContainer.querySelectorAll("button").forEach((dot, i) => {
                 dot.classList.toggle("active", i === current);
-                dot.setAttribute("aria-current", i === current ? "page" : "false");
+                dot.setAttribute(
+                    "aria-current",
+                    i === current ? "page" : "false"
+                );
             });
         }
 
@@ -35,7 +51,8 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // Create navigation dots
+    // Navigation dots
+
     if (dotsContainer && slides.length) {
         dotsContainer.innerHTML = "";
 
@@ -52,7 +69,8 @@ document.addEventListener("DOMContentLoaded", () => {
     nextBtn?.addEventListener("click", () => showSlide(current + 1));
 
     // Keyboard navigation
-    document.addEventListener("keydown", (event) => {
+
+    document.addEventListener("keydown", event => {
         if (
             event.target.matches("input, textarea, select") ||
             event.target.isContentEditable
@@ -63,36 +81,75 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // ======================================
-    // VIDEOS: FORCE MUTED PLAYBACK
+    // MUTED VIDEOS + PLAY/PAUSE BUTTONS
     // ======================================
 
-    document.querySelectorAll(".media-frame video").forEach((video) => {
-        // Set muted immediately
+    document.querySelectorAll(".media-frame video").forEach(video => {
+
         video.muted = true;
         video.defaultMuted = true;
         video.volume = 0;
+
+        video.removeAttribute("autoplay");
+        video.removeAttribute("loop");
+        video.removeAttribute("controls");
 
         video.setAttribute("muted", "");
         video.setAttribute("playsinline", "");
 
         const frame = video.closest(".media-frame");
-        const source = video.currentSrc || video.getAttribute("src");
 
-        if (source && source.trim() !== "") {
-            frame?.classList.add("has-video");
-        } else {
-            video.style.display = "none";
-            const placeholder = frame?.querySelector(".media-placeholder");
-            if (placeholder) placeholder.style.display = "flex";
-        }
+        if (!frame) return;
 
-        // If the user tries to unmute, immediately mute again
+        // Create play/pause button
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "video-toggle";
+        button.textContent = "▶";
+        button.setAttribute("aria-label", "Play video");
+
+        frame.appendChild(button);
+
+        button.addEventListener("click", async () => {
+
+            video.muted = true;
+            video.volume = 0;
+
+            if (video.paused) {
+                try {
+                    await video.play();
+                } catch (error) {
+                    console.error("Video playback failed:", error);
+                }
+            } else {
+                video.pause();
+            }
+
+        });
+
+        video.addEventListener("play", () => {
+            button.textContent = "Ⅱ";
+            button.classList.add("playing");
+            button.setAttribute("aria-label", "Pause video");
+        });
+
+        video.addEventListener("pause", () => {
+            button.textContent = "▶";
+            button.classList.remove("playing");
+            button.setAttribute("aria-label", "Play video");
+        });
+
+        // Prevent unmuting
+
         video.addEventListener("volumechange", () => {
             if (!video.muted || video.volume !== 0) {
                 video.muted = true;
                 video.volume = 0;
             }
         });
+
     });
 
     // ======================================
@@ -100,12 +157,13 @@ document.addEventListener("DOMContentLoaded", () => {
     // ======================================
 
     const finePointer = window.matchMedia("(pointer: fine)").matches;
+
     const reducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
     ).matches;
 
     if (finePointer) {
-        // Create the HUD cursor element expected by the CSS
+
         const cursor = document.createElement("div");
         cursor.className = "cursor-hud";
         document.body.appendChild(cursor);
@@ -120,16 +178,18 @@ document.addEventListener("DOMContentLoaded", () => {
             "#a855ff"
         ];
 
-        document.addEventListener("pointermove", (event) => {
+        document.addEventListener("pointermove", event => {
+
             cursor.style.left = `${event.clientX}px`;
             cursor.style.top = `${event.clientY}px`;
             cursor.classList.add("visible");
 
             if (reducedMotion) return;
 
-            // Limit particle creation for smoother performance
             const now = performance.now();
+
             if (now - lastTrail < 28) return;
+
             lastTrail = now;
 
             const particle = document.createElement("div");
@@ -168,10 +228,6 @@ document.addEventListener("DOMContentLoaded", () => {
         document.addEventListener("pointerleave", () => {
             cursor.classList.remove("visible");
         });
-
-        document.addEventListener("pointerenter", () => {
-            cursor.classList.add("visible");
-        });
     }
 
     // ======================================
@@ -181,4 +237,5 @@ document.addEventListener("DOMContentLoaded", () => {
     showSlide(0);
 
     console.log("CYBERFUNK PORTFOLIO INITIALIZED ⚡");
+
 });

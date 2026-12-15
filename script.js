@@ -1,7 +1,7 @@
 
 // ======================================
 // CYBERFUNK E-PORTFOLIO
-// COMPLETE JAVASCRIPT
+// COMPLETE UPDATED JAVASCRIPT
 // ======================================
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -19,16 +19,27 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let current = 0;
 
-    // Check required elements
-    if (
-        !slides.length ||
-        !dotsContainer ||
-        !pageCount ||
-        !prevBtn ||
-        !nextBtn
-    ) {
-        console.error("Portfolio navigation elements missing!");
-        return;
+    function showSlide(index) {
+
+        if (!slides.length) return;
+
+        current = (index + slides.length) % slides.length;
+
+        slides.forEach((slide, i) => {
+            slide.classList.toggle("active", i === current);
+        });
+
+        if (dotsContainer) {
+            dotsContainer.querySelectorAll("button").forEach((dot, i) => {
+                dot.classList.toggle("active", i === current);
+            });
+        }
+
+        if (pageCount) {
+            pageCount.textContent =
+                `${String(current + 1).padStart(2, "0")} / ` +
+                `${String(slides.length).padStart(2, "0")}`;
+        }
     }
 
 
@@ -36,81 +47,47 @@ document.addEventListener("DOMContentLoaded", () => {
     // CREATE NAVIGATION DOTS
     // ======================================
 
-    slides.forEach((slide, index) => {
+    if (slides.length && dotsContainer) {
 
-        const dot = document.createElement("button");
+        dotsContainer.innerHTML = "";
 
-        dot.type = "button";
+        slides.forEach((slide, index) => {
 
-        dot.setAttribute(
-            "aria-label",
-            `Go to page ${index + 1}`
-        );
+            const dot = document.createElement("button");
 
-        dot.addEventListener("click", () => {
-            showSlide(index);
-        });
+            dot.type = "button";
 
-        dotsContainer.appendChild(dot);
-
-    });
-
-    const dots = dotsContainer.querySelectorAll("button");
-
-
-    // ======================================
-    // SHOW SLIDE
-    // ======================================
-
-    function showSlide(index) {
-
-        current = (index + slides.length) % slides.length;
-
-        slides.forEach((slide, i) => {
-
-            slide.classList.toggle(
-                "active",
-                i === current
+            dot.setAttribute(
+                "aria-label",
+                `Go to page ${index + 1}`
             );
 
-        });
+            dot.addEventListener("click", () => {
+                showSlide(index);
+            });
 
-        dots.forEach((dot, i) => {
-
-            dot.classList.toggle(
-                "active",
-                i === current
-            );
+            dotsContainer.appendChild(dot);
 
         });
-
-        pageCount.textContent =
-            `${String(current + 1).padStart(2, "0")} / ` +
-            `${String(slides.length).padStart(2, "0")}`;
 
     }
 
 
     // ======================================
-    // PREVIOUS BUTTON
+    // PREVIOUS / NEXT BUTTONS
     // ======================================
 
-    prevBtn.addEventListener("click", () => {
+    if (prevBtn) {
+        prevBtn.addEventListener("click", () => {
+            showSlide(current - 1);
+        });
+    }
 
-        showSlide(current - 1);
-
-    });
-
-
-    // ======================================
-    // NEXT BUTTON
-    // ======================================
-
-    nextBtn.addEventListener("click", () => {
-
-        showSlide(current + 1);
-
-    });
+    if (nextBtn) {
+        nextBtn.addEventListener("click", () => {
+            showSlide(current + 1);
+        });
+    }
 
 
     // ======================================
@@ -138,7 +115,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ======================================
-    // VIDEO PLACEHOLDER HANDLING
+    // VIDEO PLACEHOLDER + MUTED DEFAULT
     // ======================================
 
     document.querySelectorAll(".media-frame").forEach((frame) => {
@@ -147,6 +124,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (!video) return;
 
+        // Start every video muted
+        video.defaultMuted = true;
+        video.muted = true;
+        video.volume = 0;
+
+        video.setAttribute("muted", "");
+
+        // Detect video source
         const videoSource = video.getAttribute("src");
 
         if (videoSource && videoSource.trim() !== "") {
@@ -159,140 +144,126 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ======================================
-    // CYBER CURSOR ENGINE
+    // FUTURISTIC HUD CURSOR ENGINE
     // ======================================
 
-    const isTouchDevice =
-        window.matchMedia("(pointer: coarse)").matches;
+    const finePointer = window.matchMedia("(pointer: fine)").matches;
 
-    if (!isTouchDevice) {
+    if (finePointer) {
 
-        // Create glowing cursor aura
+        // Remove any old cursor elements
+        document.querySelectorAll(
+            ".cursor-aura, .cursor-hud"
+        ).forEach(element => element.remove());
 
-        const aura = document.createElement("div");
+        // Create new HUD cursor
+        const cursor = document.createElement("div");
 
-        aura.className = "cursor-aura";
+        cursor.className = "cursor-hud";
 
-        document.body.appendChild(aura);
-
-
-        let lastTrail = 0;
-        let particleCount = 0;
+        document.body.appendChild(cursor);
 
 
-        // Neon particle colors
-
+        // Neon particle colours
         const colors = [
-            "#eaff00",
-            "#b44cff",
             "#00f5ff",
-            "#ff36d7"
+            "#ff35d3",
+            "#a855ff",
+            "#eaff00"
         ];
 
+        let particleCount = 0;
+        let lastTrail = 0;
 
-        // Track cursor movement
 
+        // Cursor movement
         document.addEventListener("pointermove", (event) => {
 
-            // Move cursor aura
+            cursor.style.left = `${event.clientX}px`;
+            cursor.style.top = `${event.clientY}px`;
 
-            aura.style.left = `${event.clientX}px`;
-            aura.style.top = `${event.clientY}px`;
-
-            aura.style.opacity = "1";
+            cursor.classList.add("visible");
 
 
             // Limit particle creation
-
             const now = performance.now();
 
-            if (now - lastTrail < 22) return;
+            if (now - lastTrail < 25) return;
 
             lastTrail = now;
 
 
-            // Create particle
-
+            // Create neon particle
             const particle = document.createElement("div");
 
             particle.className = "cursor-trail";
 
-
-            // Alternate neon colors
-
             const color =
                 colors[particleCount % colors.length];
+
+            const size = 3 + Math.random() * 6;
+
+            particle.style.left = `${event.clientX}px`;
+            particle.style.top = `${event.clientY}px`;
+
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
 
             particle.style.background = color;
 
             particle.style.boxShadow = `
                 0 0 8px ${color},
-                0 0 18px ${color},
-                0 0 30px ${color}
+                0 0 16px ${color},
+                0 0 25px ${color}
             `;
-
-
-            // Set particle position
-
-            particle.style.left = `${event.clientX}px`;
-            particle.style.top = `${event.clientY}px`;
-
-
-            // Random particle size
-
-            const size = 4 + Math.random() * 7;
-
-            particle.style.width = `${size}px`;
-            particle.style.height = `${size}px`;
-
-
-            // Add to page
 
             document.body.appendChild(particle);
 
 
-            // Remove after animation
-
+            // Remove particle after animation
             particle.addEventListener(
                 "animationend",
                 () => particle.remove(),
                 { once: true }
             );
 
-
             particleCount++;
 
         });
 
 
-        // Hide aura when cursor leaves
+        // Cursor click animation
+        document.addEventListener("pointerdown", () => {
+            cursor.classList.add("clicking");
+        });
 
-        document.addEventListener("pointerleave", () => {
-
-            aura.style.opacity = "0";
-
+        document.addEventListener("pointerup", () => {
+            cursor.classList.remove("clicking");
         });
 
 
-        // Show aura when cursor returns
+        // Hide cursor when leaving the page
+        document.addEventListener("pointerleave", (event) => {
+
+            if (!event.relatedTarget) {
+                cursor.classList.remove("visible");
+            }
+
+        });
 
         document.addEventListener("pointerenter", () => {
-
-            aura.style.opacity = "1";
-
+            cursor.classList.add("visible");
         });
 
     }
 
 
     // ======================================
-    // INITIALIZE WEBSITE
+    // INITIALIZE PORTFOLIO
     // ======================================
 
     showSlide(0);
 
-    console.log(
-        "CYBERFUNK PORTFOLIO INITIALIZED ⚡"
-    );
+    console.log("CYBERFUNK PORTFOLIO INITIALIZED ⚡");
 
 });
